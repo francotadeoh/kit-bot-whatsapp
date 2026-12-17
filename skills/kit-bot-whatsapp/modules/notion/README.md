@@ -61,7 +61,7 @@ Sumá estas dos app-integration tools al nodo `agent_main` de la definición
 
 ## Variante más segura (avanzado)
 
-Si querés blindaje extra (defensa en 2 capas como el patrón de FrancOS), en lugar de
+Si querés blindaje extra (defensa en 2 capas, un patrón ya probado en producción), en lugar de
 las app-integration tools podés usar una **función de Kapso** que lea el remitente
 de `execution_context.context.phone_number` (lo setea Kapso desde Meta, no el LLM) y
 rechace cualquier consulta cuyo número no coincida. Así, aunque el prompt sea

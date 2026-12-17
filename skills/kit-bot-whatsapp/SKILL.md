@@ -43,7 +43,7 @@ skill que vayas a usar, corré una vez `npm i`. Estos skills tienen un **"fallba
 path" que NO requiere el CLI de Kapso**: solo necesitan las env vars de abajo, que es
 justo el nivel de fricción que buscamos para público cero-técnico.
 
-## Principios (UX — probados en los skills de La Instalación)
+## Principios (UX — probados en los skills de éterOS)
 
 - **La persona es cero-técnica.** No le pidas que edite archivos, escriba JSON ni
   "prompts". Vos entrevistás y completás todo. Hablá claro, sin jerga. Puede
@@ -121,25 +121,25 @@ El objetivo es llenar `config/mi-negocio.yaml` (base: `config/mi-negocio.example
 **conversando**, una pregunta a la vez. Pero antes, una pregunta que puede ahorrar
 casi toda la entrevista:
 
-### 3.0 — ¿Ya tenés tu negocio sistematizado? (puente con La Instalación, OPCIONAL)
+### 3.0 — ¿Ya tenés tu negocio sistematizado? (puente con éterOS, OPCIONAL)
 
 Preguntá, natural y sin asumir nada:
-> *"Una antes de arrancar: ¿hiciste (o estás haciendo) el programa La Instalación, o
-> ya tenés tu negocio ordenado en Notion con un 'Centro de Comando' y algún
-> procedimiento (SOP) escrito de cómo atendés? Si sí, lo uso de base y vamos mucho
-> más rápido. Si no, no pasa nada: te hago unas preguntas y lo armamos juntos."*
+> *"Una antes de arrancar: ¿tenés éterOS instalado, o ya tenés tu negocio ordenado en
+> una herramienta (Notion, una planilla) con algún procedimiento escrito de cómo
+> atendés? Si sí, lo uso de base y vamos mucho más rápido. Si no, no pasa nada: te
+> hago unas preguntas y lo armamos juntos."*
 
 - **Si NO** (o no entiende la pregunta): seguí derecho a **3.1 (entrevista normal)**.
   No insistas con la jerga.
-- **Si SÍ → Track Instalación (importás lo que ya construyó):** pedile acceso/links y
+- **Si SÍ → Track éterOS (importás lo que ya construyó):** pedile acceso/links y
   reutilizá sus artefactos en vez de preguntar de cero:
-  - Su **SOP de atención** y el proceso de atención del Auditor → se vuelven las
+  - Su **proceso de atención** escrito (catálogo de procesos y auditoría de éterOS) → se vuelven las
     **FAQs y el guion de respuesta** del bot.
-  - El **vocabulario real** del negocio (Blueprint del Arquitecto) → el **tono y los
+  - El **vocabulario real** del negocio (lo que quedó en su fuente de verdad) → el **tono y los
     términos** del prompt.
-  - Su **Centro de Comando / base de Personas en Notion** → la **misma base** que usa
+  - Su **base de clientes en la fuente de verdad** (por ejemplo, Notion) → la **misma base** que usa
     el módulo Notion del bot (FASE 5); no crees una nueva, conectá esa.
-  - Los **"momentos donde aparece el dueño" / controles** (Sistematizador) → la regla
+  - Los **"momentos donde aparece el dueño" / controles** (de sus procesos escritos y sus frenos) → la regla
     de **escalamiento a humano**.
   - Si tenés acceso por MCP a su Notion/Drive, traé esos artefactos vos; si no,
     pedile que pegue el SOP o comparta el link. Igual **confirmá cada cosa** con ella
@@ -158,7 +158,7 @@ Guardá la elección en `asistente.tipo` y, si sale, una frase en `asistente.obj
 (qué tiene que lograr). Esto define el **rol** del bot y orienta las preguntas que
 siguen.
 
-### 3.2 — Entrevista (una pregunta a la vez; en Track Instalación, solo lo que falte)
+### 3.2 — Entrevista (una pregunta a la vez; en Track éterOS, solo lo que falte)
 
 Comunes a todos: **nombre del negocio + qué vende** (y sitio web opcional); **nombre
 y tono** del asistente; **horarios**; **base de conocimiento** (lo que el bot tiene
@@ -182,7 +182,7 @@ Al final, **leéle un resumen en lenguaje natural** de cómo va a trabajar y con
 
 > ¿Quiere registrar conversaciones/contactos en Notion? Opcional, más valor, más
 > fricción. Si dice que sí, `notion.activar: true` y seguí FASE 5. **Si viene por
-> Track Instalación, esta base es su Centro de Comando — conectá esa, no una nueva.**
+> Track éterOS, esta base es la que ya usa para sus clientes — conectá esa, no una nueva.**
 > Si no, mejor arrancar sin esto.
 
 ## FASE 4 — Build & deploy (delegado a `automate-whatsapp`)
@@ -269,9 +269,34 @@ ancla al `phone_number` verificado por Meta, nunca a lo que el usuario afirme.
 Recién con todo eso tildado:
 - Resumí qué quedó andando y los límites del bot.
 - Explicá cómo mejorarlo: "cada vez que el bot no sepa responder algo, decímelo y lo
-  sumo a sus preguntas frecuentes" (mismo loop de mejora continua de los skills de
-  La Instalación).
+  sumo a sus preguntas frecuentes" (el mismo loop de mejora continua de éterOS).
 - Si está en Free, recordá los límites del plan (1 número, ~2.000 msg/mes).
+- Contale, en dos líneas, cómo puede crecer (sección de abajo). Sin ofrecer armarlo hoy:
+  el siguiente paso arranca cuando este anduvo.
+
+## Cómo crece el asistente (después de este mínimo)
+
+Lo que arma este kit es **el mínimo que funciona**: un asistente que responde con lo que
+el negocio sabe y deriva a una persona. Es la forma más rápida de tener uno andando, no
+el final. Cuando el negocio lo pida, crece así, **un paso por vez y cada uno con el OK
+de la persona**:
+
+1. **Primero en prueba, después en vivo.** Probalo con el número del dueño y con datos
+   inventados; recién con su OK lo abrís a clientes reales.
+2. **Cuando las instrucciones crecen** (pasan de unas pocas páginas, o un arreglo rompe
+   otra conversación): se parte en un recepcionista que entiende quién escribe y para
+   qué, y especialistas cortos (consulta, venta, cliente).
+3. **Cuando lo que sabe ya no entra en las instrucciones:** una base de criterio que el
+   asistente consulta a pedido, con búsqueda por palabras y por significado, versiones,
+   registro de lo que no encontró y un set de preguntas de prueba.
+4. **Cuando acompaña a cada cliente:** la memoria de cada uno (lo que charló, en qué
+   etapa está), separada del criterio del negocio. El módulo Notion de este kit es el
+   primer paso de esa memoria.
+
+Las cuentas (Kapso, Meta, la base) quedan **a nombre del negocio y con su tarjeta**; si
+alguien ayuda a armarlo, entra como administrador que se puede sacar. Si la persona usa
+éterOS, todo esto está escrito ahí (`referencias/agentes-bien-hechos.md` y
+`referencias/que-se-puede-armar.md`) y cada paso se carga como un objetivo.
 
 ---
 

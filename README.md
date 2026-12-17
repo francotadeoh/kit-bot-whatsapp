@@ -48,10 +48,10 @@ abrí Claude Code y decile qué querés ajustar.
 > 💡 **Atajo técnico** (opcional): corré `npx skills add francotadeoh/kit-bot-whatsapp`
 > y después decile a Claude *"armá mi bot de WhatsApp"*.
 
-> **¿Hiciste el programa La Instalación?** Si ya tenés tu negocio ordenado en Notion
-> (Centro de Comando) y un procedimiento escrito, decíselo al kit cuando te pregunte:
-> usa eso de base — tus procesos se vuelven las respuestas del bot y tu Centro de
-> Comando se vuelve su memoria. No empezás de cero.
+> **¿Tenés [éterOS](https://github.com/francotadeoh/eterOS) instalado?** Si ya tenés tu
+> negocio ordenado (en Notion o donde sea) y un procedimiento escrito de cómo atendés,
+> decíselo al kit cuando te pregunte: usa eso de base — tus procesos se vuelven las
+> respuestas del bot y tu base de clientes se vuelve su memoria. No empezás de cero.
 
 ## Para Claude (si alguien te pasó este link)
 
@@ -84,6 +84,14 @@ kit-bot-whatsapp/
 
 Por debajo, el kit usa los **skills oficiales de Kapso**
 (`gokapso/agent-skills`) para la parte técnica; los instala solo.
+
+## Y después, ¿cómo crece?
+
+Lo que arma el kit es **el mínimo que funciona**. Cuando tu negocio lo pida, el asistente
+crece de a un paso: primero en prueba con tu número y en vivo con tu OK; después se parte
+en un recepcionista y especialistas; después consulta una base con tu forma de decidir;
+y al final recuerda a cada cliente para acompañarlo con su contexto. Las cuentas quedan
+siempre a tu nombre.
 
 ## Privacidad y seguridad
 
